@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE UG ANALYST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #90EE90;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            width: 250px;
+            background-color: #2d5a2d;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #1e3a1e;
+            border-left-color: #90EE90;
+        }
+
+        .sidebar ul li a.active {
+            background-color: #1e3a1e;
+            border-left-color: #90EE90;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background-color: #90EE90;
+        }
+
+        .header {
+            background-color: #2d5a2d;
+            color: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .content h2 {
+            color: #2d5a2d;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .contact-info {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-left: 4px solid #2d5a2d;
+            margin-top: 15px;
+            border-radius: 3px;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        .contact-info strong {
+            color: #2d5a2d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Menu -->
+    <div class="sidebar">
+        <ul>
+            <li><a href="#home" class="menu-item active" onclick="showSection('home')">Home</a></li>
+            <li><a href="#about" class="menu-item" onclick="showSection('about')">About</a></li>
+            <li><a href="#services" class="menu-item" onclick="showSection('services')">Services</a></li>
+            <li><a href="#portfolio" class="menu-item" onclick="showSection('portfolio')">Portfolio</a></li>
+            <li><a href="#contact" class="menu-item" onclick="showSection('contact')">Contact</a></li>
+            <li> <a href="#location" class="menu-item" onclick="showSection('location')">location</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>THE UG ANALYST PREDCITIONS</h1>
+        </div>
+
+        <!-- Home Section -->
+        <div class="content">
+            <div id="home" class="section active">
+                <h2>Home</h2>
+                <p>The UG Analyst a special platform that offers daily basketball and football prediction across the globe.</p>
+                <p>We are located in Kampala, Makerere Kikone Zone B just opposite Dauglas Villa Hostel</p>
+                <p>We shall be posting posting daily world cup game predictions and those interested in the VIP odds can call or send us a WhatsAppp Message.</p>
+            </div>
+
+            <!-- About Section -->
+            <div id="about" class="section">
+                <h2>About</h2>
+                <p>This is the About section. You can add information about yourself, your organization, or your project here.</p>
+            </div>
+
+            <!-- Services Section -->
+            <div id="services" class="section">
+                <h2>Services</h2>
+                <p>This is the Services section. You can list the services you offer or describe what you do here.</p>
+            </div>
+
+            <!-- Portfolio Section -->
+            <div id="portfolio" class="section">
+                <h2>Portfolio</h2>
+                <p>This is the Portfolio section. Showcase your projects and work here.</p>
+            </div>
+
+            <!-- Contact Section -->
+            <div id="contact" class="section">
+                <h2>Contact</h2>
+                <p>Feel free to reach out using the contact information below:</p>
+                <div class="contact-info">
+                    <p><strong>Phone:</strong> +256 775 957452</p>
+                    <p><strong></strong><img src = "logo1.png" width = "20" height="20"><strong> WhatsAPP: </strong> +256 753 163457</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Update active menu item
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
